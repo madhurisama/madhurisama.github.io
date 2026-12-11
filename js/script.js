@@ -2,22 +2,26 @@
 const cursor = document.getElementById('cursor');
 const follower = document.getElementById('cursor-follower');
 let mouseX=0,mouseY=0,followerX=0,followerY=0;
-document.addEventListener('mousemove',e=>{
-  mouseX=e.clientX;mouseY=e.clientY;
-  cursor.style.left=mouseX+'px';cursor.style.top=mouseY+'px';
-});
-document.addEventListener('mousedown',()=>cursor.classList.add('clicking'));
-document.addEventListener('mouseup',()=>cursor.classList.remove('clicking'));
-document.querySelectorAll('a,button,.project-card,.about-card,.cert-card').forEach(el=>{
-  el.addEventListener('mouseenter',()=>{follower.classList.add('hovering');cursor.style.opacity='0';});
-  el.addEventListener('mouseleave',()=>{follower.classList.remove('hovering');cursor.style.opacity='1';});
-});
+if (cursor && follower && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  document.addEventListener('mousemove',e=>{
+    mouseX=e.clientX;mouseY=e.clientY;
+    cursor.style.left=mouseX+'px';cursor.style.top=mouseY+'px';
+  });
+  document.addEventListener('mousedown',()=>cursor.classList.add('clicking'));
+  document.addEventListener('mouseup',()=>cursor.classList.remove('clicking'));
+  document.querySelectorAll('a,button,.project-card,.about-card,.cert-card').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{follower.classList.add('hovering');cursor.style.opacity='0';});
+    el.addEventListener('mouseleave',()=>{follower.classList.remove('hovering');cursor.style.opacity='1';});
+  });
+}
 function animateFollower(){
-  followerX+=(mouseX-followerX)*0.1;
-  followerY+=(mouseY-followerY)*0.1;
-  follower.style.left=followerX+'px';
-  follower.style.top=followerY+'px';
-  requestAnimationFrame(animateFollower);
+  if (follower && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    followerX+=(mouseX-followerX)*0.1;
+    followerY+=(mouseY-followerY)*0.1;
+    follower.style.left=followerX+'px';
+    follower.style.top=followerY+'px';
+    requestAnimationFrame(animateFollower);
+  }
 }
 animateFollower();
  
@@ -140,12 +144,37 @@ window.addEventListener('scroll',()=>{
   else btt.classList.remove('visible');
 });
  
-function copyEmail(e){
-  e.preventDefault();e.stopPropagation();
-  navigator.clipboard.writeText('madhurisama89@gmail.com');
-  const toast=document.getElementById('toast');
-  toast.classList.add('show');
-  setTimeout(()=>toast.classList.remove('show'),2500);
+async function copyEmail(e){
+  e.preventDefault();
+  e.stopPropagation();
+  const email = 'madhurisama89@gmail.com';
+  const toast = document.getElementById('toast');
+  let copied = false;
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(email);
+      copied = true;
+    } else {
+      const helper = document.createElement('textarea');
+      helper.value = email;
+      helper.setAttribute('readonly', '');
+      helper.style.position = 'fixed';
+      helper.style.opacity = '0';
+      helper.style.pointerEvents = 'none';
+      document.body.appendChild(helper);
+      helper.select();
+      copied = document.execCommand('copy');
+      helper.remove();
+    }
+  } catch (error) {
+    copied = false;
+  }
+  if (toast) {
+    toast.textContent = copied ? 'Email copied to clipboard' : 'Copy failed — madhurisama89@gmail.com';
+    toast.classList.add('show');
+    clearTimeout(window.emailToastTimer);
+    window.emailToastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+  }
 }
 
 
