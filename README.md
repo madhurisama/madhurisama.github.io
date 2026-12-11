@@ -1,48 +1,27 @@
-# madhurisama.github.io
-"Personal portfolio website showcasing my data science &amp; data analytics projects, internships, and skills — built with HTML, CSS &amp; JavaScript."
-# Sama Madhuri — Data Science Portfolio
+# Sama Madhuri — Portfolio
 
-🔗 **Live site:** [madhurisama.github.io](https://madhurisama.github.io)
+## Run locally
+1. Extract `portfolio-final.zip`.
+2. Open the extracted folder in VS Code.
+3. Open `index.html` with Live Server, or open it directly in a browser.
 
-Personal portfolio website showcasing my data science & data analytics projects, internships, certifications, and skills.
+## Structure
+- `index.html` — single-page portfolio content and Shiro widget markup
+- `css/style.css` — responsive navy, blue, sage and ivory visual system
+- `js/script.js` — existing interactions and Shiro chatbot integration
+- `assets/madhuri-portrait.jpg` — portfolio portrait
 
-## About
+## Featured work
+- Invyra — Smart Event Invitation Platform (in development)
+- Customer Churn Intelligence Dashboard
+- Shiro — Portfolio AI Assistant (deployed backend API)
 
-B.Tech Data Science student at Siddhartha Institute of Engineering and Technology (JNTUH), based in Hyderabad, Telangana. This site is a single-page showcase of my work across virtual internships, personal projects, and coursework.
+Additional projects, internship experience, certifications, awards, leadership, education and languages are grouped into compact sections.
 
-## Features
+## Shiro integration
+The existing `js/script.js` has been preserved without changes. The deployed API URL, `/ask` endpoint, request/response contract, retry behaviour and chat interactions remain as in the supplied source. The chatbot knowledge base has **not** been updated in this portfolio package; that is the separate follow-up phase.
 
-- 🌙 Dark/light theme toggle
-- ✨ Particle background & animated hero section with typing effect
-- 📊 Animated skill progress bars
-- 🗂️ Filterable project grid (by internship/personal)
-- 📱 Fully responsive with mobile nav
-- ⚡ Zero dependencies — pure HTML, CSS & JavaScript
-
-## Sections
-
-- **About** — background, location, education
-- **Skills** — programming, web tech, data & analytics, ML, dev tools
-- **Projects** — 16 projects across Prodigy InfoTech, Oasis Infobyte, and personal work
-- **Experience / Education**
-- **Certifications & Awards** — including Deloitte, SAP, Adobe, and ServiceNow University
-- **Languages**
-- **Contact**
-
-## Tech Stack
-
-`HTML5` `CSS3` `JavaScript` — no frameworks, no build step.
-
-## Internships Featured
-
-- **Prodigy InfoTech** — Data Science Intern (5 projects)
-- **Oasis Infobyte** — Data Analytics Intern (9 projects)
-- **ServiceNow University** (via SmartBridge, AICTE) — Virtual Internship Program
-
-## Running Locally
-
-Just open `index.html` in a browser — no build step required.
-
-## Contact
-
-📧 madhurisama89@gmail.com
+## Content notes
+- IBM SkillsBuild is presented as an internship selection/offer, not as a verified completed internship.
+- Infosys Springboard is included as multiple certifications; exact course titles should be added from the individual certificates.
+- Projects without a verified public repository link are not given an invented direct link.
