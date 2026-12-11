@@ -1,7 +1,5 @@
 <!DOCTYPE html>
 
-<!DOCTYPE html>
-
 <html data-theme="dark" lang="en">
 <head>
 <meta charset="utf-8"/>
@@ -13,7 +11,7 @@
 <body class="portfolio-body">
 <div class="cursor" id="cursor"></div>
 <div class="cursor-follower" id="cursor-follower"></div>
-<div class="toast" id="toast">Email copied!</div>
+<div class="toast" id="toast" role="status" aria-live="polite">Email copied!</div>
 <nav id="navbar">
 <div class="nav-logo">SM</div>
 <ul class="nav-links" id="nav-links"><li><a class="nav-link" href="#about">About</a></li><li><a class="nav-link" href="#skills">Skills</a></li><li><a class="nav-link" href="#projects">Projects</a></li><li><a class="nav-link" href="#experience">Experience</a></li><li><a class="nav-link" href="#certifications">Certifications</a></li><li><a class="nav-link" href="#achievements">Awards</a></li><li><a class="nav-link" href="#languages">Languages</a></li><li><a class="nav-link" href="#contact">Contact</a></li></ul>
@@ -254,11 +252,11 @@
 <a class="btn-primary" href="mailto:madhurisama89@gmail.com" style="display:inline-flex;text-decoration:none">📧 Send an Email</a>
 </div>
 <div class="contact-links fade-in">
-<a class="contact-link" href="mailto:madhurisama89@gmail.com">
+<div class="contact-link">
 <div class="contact-link-icon">📧</div>
-<div style="flex:1"><h4>Email</h4><p>madhurisama89@gmail.com</p></div>
-<button class="copy-btn" onclick="copyEmail(event)">Copy</button>
-</a>
+<div style="flex:1;min-width:0"><h4>Email</h4><p><a class="email-address" href="mailto:madhurisama89@gmail.com">madhurisama89@gmail.com</a></p></div>
+<button class="copy-btn" type="button" onclick="copyEmail(event)">Copy</button>
+</div>
 <a class="contact-link" href="https://www.linkedin.com/in/madhuri-sama-3518bb324/" target="_blank">
 <div class="contact-link-icon">💼</div>
 <div><h4>LinkedIn</h4><p>linkedin.com/in/madhuri-sama-3518bb324</p></div>
