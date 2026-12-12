@@ -181,7 +181,7 @@ async function copyEmail(e){
 /* ---- Original portfolio and Shiro functionality retained ---- */
 
   // Change this to your deployed API URL once live (e.g. https://your-app.onrender.com/ask)
-  const RAG_API_URL = "https://portfolio-rag-api-q7tj.onrender.com/ask";
+  const RAG_API_URL = "https://shiro-phase2.onrender.com/ask";
  
   function ragToggleChat() {
     const panel = document.getElementById("rag-chat-panel");
